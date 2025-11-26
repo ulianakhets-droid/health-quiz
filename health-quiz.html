@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детектив Здоровья</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .consent {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 13px;
+            color: #555;
+            border-left: 4px solid #667eea;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            margin-top: 15px;
+        }
+
+        .report {
+            display: none;
+        }
+
+        .report-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .report-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .bmi-status {
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .bmi-normal { background: #d4edda; color: #155724; }
+        .bmi-overweight { background: #fff3cd; color: #856404; }
+        .bmi-obese { background: #f8d7da; color: #721c24; }
+        .bmi-underweight { background: #d1ecf1; color: #0c5460; }
+
+        .recommendations {
+            list-style: none;
+        }
+
+        .recommendations li {
+            background: white;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .back-button {
+            background: #6c757d;
+            margin-top: 10px;
+        }
+
+        .back-button:hover {
+            box-shadow: 0 10px 20px rgba(108, 117, 125, 0.3);
+        }
+
+        .download-button {
+            background: #28a745;
+            margin-top: 10px;
+        }
+
+        .download-button:hover {
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .section-title {
+                font-size: 16px;
+            }
+
+            .options {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="quiz-form">
+            <h1>🏥 Детектив Здоровья</h1>
+            <p class="subtitle">Ваш персональный аудит здоровья</p>
+
+            <div class="consent">
+                <strong>📋 Согласие на обработку данных:</strong><br>
+                Пройдите опрос и получите персональный отчет! Ваши анонимные данные помогут улучшить программу здоровья.
+            </div>
+
+            <form id="quiz">
+                <!-- ЧАСТЬ 1: Калькулятор здоровья -->
+                <div class="section">
+                    <div class="section-title">📊 Калькулятор Здоровья</div>
+
+                    <div class="form-group">
+                        <label for="age">Возраст (полных лет)</label>
+                        <input type="number" id="age" name="age" min="18" max="120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">Рост (см)</label>
+                        <input type="number" id="height" name="height" min="100" max="250" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Вес (кг)</label>
+                        <input type="number" id="weight" name="weight" min="30" max="300" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Пол</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">-- Выберите --</option>
+                            <option value="Мужской">Мужской</option>
+                            <option value="Женский">Женский</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ЧАСТЬ 2: Детектив привычек -->
+                <div class="section">
+                    <div class="section-title">🔍 Детектив Привычек</div>
+
+                    <!-- Питание -->
+                    <div class="section-title" style="font-size: 16px; border-bottom: 1px solid #e0e0e0; margin-top: 20px;">🍎 Питание</div>
+                    <div class="question">
+                        <div class="question-text">1. Вы едите овощи и фрукты каждый день?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q1_yes" name="q1" value="да" required>
+                                <label for="q1_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q1_no" name="q1" value="нет">
+                                <label for="q1_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q1_sometimes" name="q1" value="иногда">
+                                <label for="q1_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">2. Вы пьете достаточно воды (минимум 1.5-2 литра в день)?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q2_yes" name="q2" value="да" required>
+                                <label for="q2_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q2_no" name="q2" value="нет">
+                                <label for="q2_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q2_sometimes" name="q2" value="иногда">
+                                <label for="q2_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">3. Вы ограничиваете сладкое и жирное?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q3_yes" name="q3" value="да" required>
+                                <label for="q3_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q3_no" name="q3" value="нет">
+                                <label for="q3_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q3_sometimes" name="q3" value="иногда">
+                                <label for="q3_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Сон -->
+                    <div class="section-title" style="font-size: 16px; border-bottom: 1px solid #e0e0e0; margin-top: 20px;">😴 Сон</div>
+                    <div class="question">
+                        <div class="question-text">4. Вы спите 7-9 часов в сутки?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q4_yes" name="q4" value="да" required>
+                                <label for="q4_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q4_no" name="q4" value="нет">
+                                <label for="q4_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q4_sometimes" name="q4" value="иногда">
+                                <label for="q4_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">5. Вы ложитесь спать в одно и то же время?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q5_yes" name="q5" value="да" required>
+                                <label for="q5_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q5_no" name="q5" value="нет">
+                                <label for="q5_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q5_sometimes" name="q5" value="иногда">
+                                <label for="q5_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">6. Вы просыпаетесь отдохнувшим?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q6_yes" name="q6" value="да" required>
+                                <label for="q6_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q6_no" name="q6" value="нет">
+                                <label for="q6_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q6_sometimes" name="q6" value="иногда">
+                                <label for="q6_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Физическая активность -->
+                    <div class="section-title" style="font-size: 16px; border-bottom: 1px solid #e0e0e0; margin-top: 20px;">⚡ Физическая активность</div>
+                    <div class="question">
+                        <div class="question-text">7. Вы занимаетесь спортом минимум 3 раза в неделю?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q7_yes" name="q7" value="да" required>
+                                <label for="q7_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q7_no" name="q7" value="нет">
+                                <label for="q7_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q7_sometimes" name="q7" value="иногда">
+                                <label for="q7_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">8. Вы ходите пешком или используете велосипед в повседневной жизни?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q8_yes" name="q8" value="да" required>
+                                <label for="q8_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q8_no" name="q8" value="нет">
+                                <label for="q8_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q8_sometimes" name="q8" value="иногда">
+                                <label for="q8_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">9. Вы делаете разминку во время работы?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q9_yes" name="q9" value="да" required>
+                                <label for="q9_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q9_no" name="q9" value="нет">
+                                <label for="q9_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q9_sometimes" name="q9" value="иногда">
+                                <label for="q9_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Вредные привычки -->
+                    <div class="section-title" style="font-size: 16px; border-bottom: 1px solid #e0e0e0; margin-top: 20px;">🚭 Вредные привычки</div>
+                    <div class="question">
+                        <div class="question-text">10. Вы не курите?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q10_yes" name="q10" value="да" required>
+                                <label for="q10_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q10_no" name="q10" value="нет">
+                                <label for="q10_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q10_sometimes" name="q10" value="иногда">
+                                <label for="q10_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">11. Вы ограничиваете употребление алкоголя?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q11_yes" name="q11" value="да" required>
+                                <label for="q11_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q11_no" name="q11" value="нет">
+                                <label for="q11_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q11_sometimes" name="q11" value="иногда">
+                                <label for="q11_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">12. Вы ограничиваете время у экрана (телефон, компьютер)?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q12_yes" name="q12" value="да" required>
+                                <label for="q12_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q12_no" name="q12" value="нет">
+                                <label for="q12_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q12_sometimes" name="q12" value="иногда">
+                                <label for="q12_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ментальное здоровье -->
+                    <div class="section-title" style="font-size: 16px; border-bottom: 1px solid #e0e0e0; margin-top: 20px;">🧠 Ментальное здоровье</div>
+                    <div class="question">
+                        <div class="question-text">13. Вы чувствуете себя спокойно и не страдаете от стресса?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q13_yes" name="q13" value="да" required>
+                                <label for="q13_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q13_no" name="q13" value="нет">
+                                <label for="q13_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q13_sometimes" name="q13" value="иногда">
+                                <label for="q13_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">14. Вы медитируете или практикуете релаксацию?</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q14_yes" name="q14" value="да" required>
+                                <label for="q14_yes">Да</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q14_no" name="q14" value="нет">
+                                <label for="q14_no">Нет</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q14_sometimes" name="q14" value="иногда">
+                                <label for="q14_sometimes">Иногда</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit">Получить отчет →</button>
+                <div class="loading" id="loading">⏳ Обработка данных...</div>
+                <div id="message"></div>
+            </form>
+        </div>
+
+        <div class="report" id="report-container">
+            <h1>📋 Ваш Персональный Отчет</h1>
+            <div id="report-content"></div>
+            <button class="back-button" onclick="location.reload()">← Начать заново</button>
+            <button class="download-button" onclick="downloadReport()">⬇️ Скачать отчет</button>
+        </div>
+    </div>
+
+    <script>
+        // ЗАМЕНИТЕ ЭТУ ССЫЛКУ НА ВАШУ!
+        const SCRIPT_URL = 'https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbzXNgyHSkYYPt2LnaSc63fjcYUzzMxZYWcZlV7yhTwWsTdpq2RHLpjkigayC8cMC8n86g/exec/usercontent';
+
+        document.getElementById('quiz').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const age = parseInt(document.getElementById('age').value);
+            const height = parseInt(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const gender = document.getElementById('gender').value;
+
+            // Расчет ИМТ
+            const bmi = weight / ((height / 100) ** 2);
+
+            // Сбор ответов
+            const answers = {};
+            const categories = ['Питание', 'Сон', 'Активность', 'Привычки', 'Ментальное'];
+            const categoryMap = {
+                'Питание': ['q1', 'q2', 'q3'],
+                'Сон': ['q4', 'q5', 'q6'],
+                'Активность': ['q7', 'q8', 'q9'],
+                'Привычки': ['q10', 'q11', 'q12'],
+                'Ментальное': ['q13', 'q14']
+            };
+
+            for (let i = 1; i <= 14; i++) {
+                const answer = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!answer) {
+                    alert('Пожалуйста, ответьте на все вопросы!');
+                    return;
+                }
+            }
+
+            // Подсчет "Нет" в каждой категории
+            const problematicAreas = [];
+            Object.entries(categoryMap).forEach(([category, questions]) => {
+                const noCount = questions.filter(q => {
+                    const answer = document.querySelector(`input[name="${q}"]:checked`);
+                    return answer && answer.value === 'нет';
+                }).length;
+
+                if (noCount > 1) {
+                    problematicAreas.push(category);
+                }
+            });
+
+            // Сбор данных для отправки
+            const formData = {
+                age,
+                height,
+                weight,
+                gender,
+                bmi: Math.round(bmi * 10) / 10,
+                answers: {
+                    nutrition: {
+                        q1: document.querySelector('input[name="q1"]:checked').value,
+                        q2: document.querySelector('input[name="q2"]:checked').value,
+                        q3: document.querySelector('input[name="q3"]:checked').value
+                    },
+                    sleep: {
+                        q4: document.querySelector('input[name="q4"]:checked').value,
+                        q5: document.querySelector('input[name="q5"]:checked').value,
+                        q6: document.querySelector('input[name="q6"]:checked').value
+                    },
+                    activity: {
+                        q7: document.querySelector('input[name="q7"]:checked').value,
+                        q8: document.querySelector('input[name="q8"]:checked').value,
+                        q9: document.querySelector('input[name="q9"]:checked').value
+                    },
+                    habits: {
+                        q10: document.querySelector('input[name="q10"]:checked').value,
+                        q11: document.querySelector('input[name="q11"]:checked').value,
+                        q12: document.querySelector('input[name="q12"]:checked').value
+                    },
+                    mental: {
+                        q13: document.querySelector('input[name="q13"]:checked').value,
+                        q14: document.querySelector('input[name="q14"]:checked').value
+                    }
+                },
+                problematicAreas
+            };
+
+            // Отправка данных
+            document.getElementById('loading').style.display = 'block';
+            
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayReport(formData);
+                } else {
+                    throw new Error('Ошибка при отправке данных');
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                // Все равно показываем отчет, даже если отправка не сработала
+                displayReport(formData);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        });
+
+        function displayReport(data) {
+            document.getElementById('quiz-form').style.display = 'none';
+            document.getElementById('report-container').style.display = 'block';
+
+            let bmiStatus = '';
+            let bmiClass = '';
+
+            if (data.bmi < 18.5) {
+                bmiStatus = 'Недостаточный вес';
+                bmiClass = 'bmi-underweight';
+            } else if (data.bmi < 25) {
+                bmiStatus = 'Нормальный вес';
+                bmiClass = 'bmi-normal';
+            } else if (data.bmi < 30) {
+                bmiStatus = 'Избыточный вес';
+                bmiClass = 'bmi-overweight';
+            } else {
+                bmiStatus = 'Ожирение';
+                bmiClass = 'bmi-obese';
+            }
+
+            const recommendations = generateRecommendations(data);
+
+            let html = `
+                <div class="report-section">
+                    <div class="report-title">📊 Анализ ИМТ</div>
+                    <p>Ваш ИМТ: <strong>${data.bmi}</strong></p>
+                    <p>Статус: <div class="bmi-status ${bmiClass}">${bmiStatus}</div></p>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                        ИМТ менее 18.5 - недостаточный вес; 18.5-25 - нормальный; 25-30 - избыточный; свыше 30 - ожирение.
+                    </p>
+                </div>
+
+                <div class="report-section">
+                    <div class="report-title">🔍 Выявленные проблемные области</div>
+                    ${data.problematicAreas.length > 0 ? 
+                        `<p>Рекомендуем уделить особое внимание:</p>
+                         <ul class="recommendations">
+                            ${data.problematicAreas.map(area => `<li>${area}</li>`).join('')}
+                         </ul>` 
+                        : 
+                        '<p>✅ Отличные результаты! У вас нет выявленных проблемных областей.</p>'
+                    }
+                </div>
+
+                <div class="report-section">
+                    <div class="report-title">💡 Персональные рекомендации</div>
+                    <ul class="recommendations">
+                        ${recommendations.map(rec => `<li><strong>${rec.title}:</strong> ${rec.description}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('report-content').innerHTML = html;
+            window.reportData = { ...data, bmiStatus, recommendations };
+        }
+
+        function generateRecommendations(data) {
+            const recs = [];
+
+            // ИМТ рекомендации
+            if (data.bmi < 18.5) {
+                recs.push({
+                    title: 'Увеличение калорийности',
+                    description: 'Ешьте питательные продукты (орехи, рыба, яйца, авокадо). Рассмотрите работу с нутриционистом.'
+                });
+            } else if (data.bmi >= 25 && data.bmi < 30) {
+                recs.push({
+                    title: 'Умеренное снижение веса',
+                    description: 'Занимайтесь спортом 150+ минут в неделю. Снизьте порции на 10-15%.'
+                });
+            } else if (data.bmi >= 30) {
+                recs.push({
+                    title: 'Программа снижения веса',
+                    description: 'Консультируйтесь с врачом. Начните с 30 минут активности в день.'
+                });
+            } else {
+                recs.push({
+                    title: 'Поддержание веса',
+                    description: 'Продолжайте вести здоровый образ жизни. Делайте спорт 3-5 раз в неделю.'
+                });
+            }
+
+            // Привычки рекомендации
+            if (data.problematicAreas.includes('Питание')) {
+                recs.push({
+                    title: 'Улучшение питания',
+                    description: 'Добавьте 5 порций овощей/фруктов в день. Пейте 1.5-2 литра воды. Снизьте сахар.'
+                });
+            }
+
+            if (data.problematicAreas.includes('Сон')) {
+                recs.push({
+                    title: 'Улучшение качества сна',
+                    description: 'Спите 7-9 часов. Ложитесь в одно время. Избегайте экранов за час до сна.'
+                });
+            }
+
+            if (data.problematicAreas.includes('Активность')) {
+                recs.push({
+                    title: 'Увеличение физической активности',
+                    description: 'Начните с 20-30 минут ходьбы 3 раза в неделю. Добавьте силовые упражнения.'
+                });
+            }
+
+            if (data.problematicAreas.includes('Привычки')) {
+                recs.push({
+                    title: 'Отказ от вредных привычек',
+                    description: 'Если курите - обратитесь к врачу. Ограничьте алкоголь. Сократьте время у экрана.'
+                });
+            }
+
+            if (data.problematicAreas.includes('Ментальное')) {
+                recs.push({
+                    title: 'Работа со стрессом',
+                    description: 'Попробуйте медитацию 10 минут в день. Гуляйте на природе. Обратитесь к психологу если нужно.'
+                });
+            }
+
+            if (recs.length === 1) {
+                recs.push({
+                    title: 'Общие рекомендации',
+                    description: 'Продолжайте здоровый образ жизни. Регулярно проходите медицинские осмотры.'
+                });
+            }
+
+            return recs;
+        }
+
+        function downloadReport() {
+            const data = window.reportData;
+            const text = `
+ДЕТЕКТИВ ЗДОРОВЬЯ - ПЕРСОНАЛЬНЫЙ ОТЧЕТ
+${'='.repeat(50)}
+
+ДАННЫЕ
+Возраст: ${data.age} лет
+Рост: ${data.height} см
+Вес: ${data.weight} кг
+Пол: ${data.gender}
+
+АНАЛИЗ ИМТ
+ИМТ: ${data.bmi}
+Статус: ${data.bmiStatus}
+
+ПРОБЛЕМНЫЕ ОБЛАСТИ
+${data.problematicAreas.length > 0 ? data.problematicAreas.join(', ') : 'Нет выявленных проблемных областей'}
+
+ПЕРСОНАЛЬНЫЕ РЕКОМЕНДАЦИИ
+${data.recommendations.map((r, i) => `${i + 1}. ${r.title}: ${r.description}`).join('\n')}
+
+${'='.repeat(50)}
+Дата создания: ${new Date().toLocaleString('ru-RU')}
+            `;
+
+            const blob = new Blob([text], { type: 'text/plain; charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `health-report-${Date.now()}.txt`;
+            link.click();
+        }
+    </script>
+</body>
+</html>
